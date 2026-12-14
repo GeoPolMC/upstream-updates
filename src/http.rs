@@ -13,7 +13,7 @@ pub fn get<T: DeserializeOwned>(a: &ureq::Agent, url: &str, token: Option<&str>)
         .get(url)
         .header("User-Agent", "GeoPolMC/upstream-updates")
         .header("Accept", "application/json");
-    if let Some(t) = token {
+    if let Some(t) = token.filter(|t| !t.trim().is_empty()) {
         r = r.header("Authorization", format!("Bearer {t}"));
     }
     let mut res = r.call()?;
