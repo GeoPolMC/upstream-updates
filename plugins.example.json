@@ -1,0 +1,1 @@
+{"plugins":[{"name":"LuckPerms","source":"modrinth","project":"luckperms","loader":"paper"},{"name":"ViaVersion","source":"github","project":"ViaVersion/ViaVersion"},{"name":"PlaceholderAPI","source":"spigot","project":"6245"}]}

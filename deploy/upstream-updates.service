@@ -1,0 +1,8 @@
+[Unit]
+Description=Upstream plugin release check
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/upstream-updates
+ExecStart=/usr/bin/docker compose run --rm upstream-updates

@@ -1,0 +1,13 @@
+services:
+  upstream-updates:
+    image: ghcr.io/geopolmc/upstream-updates:latest
+    build: .
+    env_file: .env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./plugins.json:/app/plugins.json:ro
+      - watcher-state:/app/state
+volumes:
+  watcher-state:
